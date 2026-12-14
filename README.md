@@ -2,22 +2,29 @@
 
 The source for my personal portfolio website: who I am, what I've built, and how to reach me.
 
-> **Status:** first version: a single page with About, Projects, Experience and Contact.
+> **Status:** single page with a 3D hero (Three.js), Projects, Experience and Contact.
 
 ## About
 
-I'm Aiman Asyraf, a third-year student at Universiti Teknologi PETRONAS (UTP),
-currently interning at ams OSRAM in SAP Authorization.
+I'm Aiman Asyraf, a third-year student at Universiti Teknologi PETRONAS (UTP) and co-founder of
+WDED. I completed my internship in SAP Authorization at ams OSRAM (May – Dec 2026).
 
 ## Projects
 
+The site lists 14 projects in three groups (products, hackathons, tools); the full list lives in
+`src/data.ts`. Highlights:
+
 | Project | What it is | Stack |
 |---|---|---|
-| [**Neekah**](https://neekah.app/) | A two-sided wedding marketplace for the Muslim/nikah market in Southeast Asia, where couples find vendors and send booking requests | Flutter, Rails API, Supabase |
+| [**Neekah**](https://neekah.app/) | Wedding marketplace for the Muslim/nikah market in Southeast Asia | Flutter, Rails API, Supabase |
+| [**WDED**](https://wded.org/) | Website for the digital studio I co-founded | React, TypeScript, Vite |
+| [**SinggahPerak**](https://singgah-perak.pages.dev/) | Rail-first Perak trip planner (Hack2Impact 2026) | JavaScript, Chart.js, Leaflet |
+| [**ShellRecipes**](https://shell-recipes.pages.dev/) | Step-by-step terminal recipes for Linux, macOS and Windows | Astro |
 
 ## Tech stack
 
 - [Astro](https://astro.build): static site framework
+- [Three.js](https://threejs.org): the 3D hero scene, loaded after first paint
 - [Cloudflare Pages](https://pages.cloudflare.com): hosting
 
 ## Running locally
@@ -45,13 +52,15 @@ src/
   data.ts              # all site content: profile, experience, projects
   pages/index.astro    # the home page
   layouts/Base.astro   # <html>/<head> wrapper
-  components/          # reusable pieces (Section)
+  components/          # reusable pieces (Section, Icon)
+  scripts/             # hero-scene.ts (Three.js), projects.ts (filter + card tilt)
   styles/global.css    # colours, light/dark theme, layout
 public/                # static files copied as-is (favicon)
 wrangler.jsonc         # Cloudflare Pages config
 ```
 
-To update the content, edit `src/data.ts`. To add a project, add an entry to `projects`.
+To update the content, edit `src/data.ts`. To add a project, add an entry to `projects` with a
+`category` (`product`, `hackathon` or `tool`); the hero's orbit rings pick up the new count automatically.
 
 ## Deployment
 

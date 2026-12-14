@@ -15,9 +15,11 @@
     "deploy": "astro build && wrangler pages deploy"
   },
   "dependencies": {
-    "astro": "^7.3.8"
+    "astro": "^7.3.8",
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "wrangler": "^4.150.0"
   }
 }
