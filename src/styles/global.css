@@ -140,6 +140,7 @@ main,
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
   color: var(--text);
   text-decoration: none;
 }
@@ -161,7 +162,7 @@ main,
   color: var(--text);
   background: var(--surface-2);
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .nav-link.optional {
     display: none;
   }
@@ -536,12 +537,12 @@ h1 {
   color: var(--cat);
 }
 
-/* Experience */
+/* Experience, education and community lists */
 .timeline {
   display: grid;
   gap: 0.75rem;
 }
-.timeline li {
+.timeline > li {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -552,12 +553,32 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 14px;
 }
+.timeline > li > div {
+  flex: 1 1 16rem;
+}
 .timeline h3 {
   font-size: 1.2rem;
   margin: 0;
 }
 .org {
   margin: 0.1rem 0 0;
+  color: var(--muted);
+}
+.meta {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.details {
+  flex-basis: 100%;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.details li::marker {
   color: var(--muted);
 }
 .period {

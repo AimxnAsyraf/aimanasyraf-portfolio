@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Icon from '../components/Icon.astro';
-import { profile, experience, projects, categories } from '../data';
+import Timeline from '../components/Timeline.astro';
+import { profile, experience, education, community, projects, categories } from '../data';
 
 // Satellites per orbit ring, in the same order as `categories`.
 const counts = categories.map((c) => projects.filter((p) => p.category === c.id).length);
@@ -20,6 +21,7 @@ const plural: Record<string, [string, string]> = {
       <nav aria-label="Sections">
         <a class="nav-link optional" href="#projects">Projects</a>
         <a class="nav-link optional" href="#experience">Experience</a>
+        <a class="nav-link optional" href="#education">Education</a>
         <a
           class="icon-button"
           href={profile.linkedin}
@@ -140,20 +142,15 @@ const plural: Record<string, [string, string]> = {
     </Section>
 
     <Section id="experience" title="Experience">
-      <ul class="timeline">
-        {experience.map((e) => (
-          <li>
-            <div>
-              <h3>{e.role}</h3>
-              <p class="org">{e.org}</p>
-            </div>
-            <p class="period">
-              {e.period}
-              {e.note && <span class="done">{e.note}</span>}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <Timeline entries={experience} />
+    </Section>
+
+    <Section id="education" title="Education">
+      <Timeline entries={education} />
+    </Section>
+
+    <Section id="community" title="Community">
+      <Timeline entries={community} />
     </Section>
 
     <section id="contact" aria-labelledby="contact-title">
