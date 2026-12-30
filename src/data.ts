@@ -6,28 +6,89 @@ export const profile = {
   headline: 'Student developer and co-founder of WDED',
   status: 'Just finished my internship at ams OSRAM. Open to new roles.',
   summary:
-    'Third-year student at Universiti Teknologi PETRONAS. I build apps for Malaysian users, from wedding marketplaces to prayer-time tools, and I recently completed an internship in SAP Authorization at ams OSRAM.',
+    'Third-year Computer Science student at Universiti Teknologi PETRONAS, interested in AI, IoT and network security. I build apps for Malaysian users, from wedding marketplaces to prayer-time tools, and I recently completed an internship in SAP Authorization at ams OSRAM.',
   email: 'aimanasyraf115@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aiman-asyraf-zulkefli-a698772b4/',
   github: 'https://github.com/AimxnAsyraf',
 };
 
-export const experience = [
+export interface Entry {
+  title: string;
+  org: string;
+  period: string;
+  /** Work type and place, e.g. "Internship, Penang (hybrid)". */
+  meta?: string;
+  /** Short green label next to the period. */
+  note?: string;
+  details?: string[];
+}
+
+export const experience: Entry[] = [
   {
-    role: 'Co-Founder & Tech Lead',
+    title: 'Co-Founder & Technical Lead',
     org: 'WDED (We Do Everything Digital)',
-    period: 'Current',
+    period: 'Oct 2026 – Present',
+    meta: 'Part-time, Kuala Lumpur (hybrid)',
   },
   {
-    role: 'SAP Authorization Intern',
+    title: 'IT SAP Authorization Intern',
     org: 'ams OSRAM',
     period: 'May 2026 – Dec 2026',
+    meta: 'Internship, George Town, Penang (hybrid)',
     note: 'Completed',
+    details: [
+      'Completed both internship phases: Student Industrial Training, then the Student Industrial Project, applying what I learned to a real-world project.',
+      'Worked in the IT Global Delivery Center, with visits to the Penang semiconductor factory to see how IT supports manufacturing.',
+    ],
   },
   {
-    role: 'Student',
+    title: 'Product Documentation',
+    org: 'Mechabotics Technology Sdn. Bhd.',
+    period: 'May 2023 – Jul 2023',
+    meta: 'Part-time, Skudai, Johor (hybrid)',
+    details: [
+      'Wrote scripts and produced videos showing how to install and use robotics products and kits.',
+      'Increased productivity on educational product videos by almost 50%.',
+    ],
+  },
+];
+
+export const education: Entry[] = [
+  {
+    title: "Bachelor's degree, Computer Science",
     org: 'Universiti Teknologi PETRONAS',
-    period: 'Third year',
+    period: 'Sep 2024 – Present',
+    meta: 'Third year',
+  },
+  {
+    title: 'Foundation, Computer Science',
+    org: 'Universiti Teknologi PETRONAS',
+    period: 'Sep 2023 – May 2024',
+    meta: 'Member of SYNTECH club',
+  },
+  {
+    title: 'Secondary school, Pure Science',
+    org: 'SM Sains Kota Tinggi',
+    period: '2018 – 2022',
+    meta: 'SPM 9A, secretary of the school prefects',
+  },
+];
+
+export const community: Entry[] = [
+  {
+    title: 'Judge, VEX IQ Robotics Competition',
+    org: 'Judged student teams and the robots they built.',
+    period: '2026',
+  },
+  {
+    title: 'Agents, Everywhere Global Hackathon',
+    org: 'AI Tinkerers Kuala Lumpur. Built PINJAM with a teammate.',
+    period: '2026',
+  },
+  {
+    title: 'Meetups and community days',
+    org: 'AWS Student Community Day, Techtamu KL Meetup #4, and Builders & Brews: Hack Edition by Nebius and Tavily.',
+    period: '2026',
   },
 ];
 
@@ -136,9 +197,9 @@ export const projects: Project[] = [
   {
     name: 'PINJAM',
     description:
-      'An agent that coordinates volunteers through their phones to prepare a physical space: it asks for photos, offers tasks, adapts when someone declines and checks the result.',
-    stack: ['TypeScript', 'Node.js', 'Vite', 'Web Push'],
-    status: 'Hackathon prototype',
+      'An agent that coordinates volunteers through their phones to prepare a physical space: it asks for photos, offers tasks, adapts when someone declines and checks the result. I built the participant app, the dashboard flow and the Malay/English interface.',
+    stack: ['React', 'TypeScript', 'Express', 'Web Push'],
+    status: 'Agents, Everywhere 2026',
     category: 'hackathon',
     repo: 'https://github.com/zafmy/SuperRing-Pinjam',
   },

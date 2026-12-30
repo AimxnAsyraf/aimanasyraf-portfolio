@@ -1,0 +1,30 @@
+---
+import type { Entry } from '../data';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="timeline">
+  {entries.map((e) => (
+    <li>
+      <div>
+        <h3>{e.title}</h3>
+        <p class="org">{e.org}</p>
+        {e.meta && <p class="meta">{e.meta}</p>}
+      </div>
+      <p class="period">
+        {e.period}
+        {e.note && <span class="done">{e.note}</span>}
+      </p>
+      {e.details && (
+        <ul class="details">
+          {e.details.map((d) => <li>{d}</li>)}
+        </ul>
+      )}
+    </li>
+  ))}
+</ul>

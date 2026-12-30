@@ -2,11 +2,11 @@
 
 The source for my personal portfolio website: who I am, what I've built, and how to reach me.
 
-> **Status:** single page with a 3D hero (Three.js), Projects, Experience and Contact.
+> **Status:** single page with a 3D hero (Three.js), Projects, Experience, Education, Community and Contact.
 
 ## About
 
-I'm Aiman Asyraf, a third-year student at Universiti Teknologi PETRONAS (UTP) and co-founder of
+I'm Aiman Asyraf, a third-year Computer Science student at Universiti Teknologi PETRONAS (UTP) and co-founder of
 WDED. I completed my internship in SAP Authorization at ams OSRAM (May – Dec 2026).
 
 ## Projects
@@ -49,10 +49,10 @@ npm run dev       # start the dev server with live reload
 
 ```
 src/
-  data.ts              # all site content: profile, experience, projects
+  data.ts              # all site content: profile, experience, education, community, projects
   pages/index.astro    # the home page
   layouts/Base.astro   # <html>/<head> wrapper
-  components/          # reusable pieces (Section, Icon)
+  components/          # reusable pieces (Section, Timeline, Icon)
   scripts/             # hero-scene.ts (Three.js), projects.ts (filter + card tilt)
   styles/global.css    # colours, light/dark theme, layout
 public/                # static files copied as-is (favicon)
